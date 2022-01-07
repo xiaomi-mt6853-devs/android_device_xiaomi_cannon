@@ -15,14 +15,12 @@
  */
 
 #include "vibrator-impl/Vibrator.h"
-#include "vibrator-impl/VibratorManager.h"
 
 #include <android-base/logging.h>
 #include <android/binder_manager.h>
 #include <android/binder_process.h>
 
 using aidl::android::hardware::vibrator::Vibrator;
-using aidl::android::hardware::vibrator::VibratorManager;
 
 int main() {
     ABinderProcess_setThreadPoolMaxThreadCount(0);
@@ -31,13 +29,6 @@ int main() {
     auto vib = ndk::SharedRefBase::make<Vibrator>();
     binder_status_t status = AServiceManager_addService(
             vib->asBinder().get(), Vibrator::makeServiceName("default").c_str());
-    CHECK_EQ(status, STATUS_OK);
-
-    // make the vibrator manager service with a different vibrator
-    auto managedVib = ndk::SharedRefBase::make<Vibrator>();
-    auto vibManager = ndk::SharedRefBase::make<VibratorManager>(std::move(managedVib));
-    status = AServiceManager_addService(vibManager->asBinder().get(),
-                                        VibratorManager::makeServiceName("default").c_str());
     CHECK_EQ(status, STATUS_OK);
 
     ABinderProcess_joinThreadPool();

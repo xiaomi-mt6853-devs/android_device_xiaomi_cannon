@@ -64,19 +64,14 @@ void Vibrator::dispatchVibrate(int32_t timeoutMs,
         std::this_thread::sleep_for(std::chrono::milliseconds(timeoutMs));
 
         if (sharedThis) {
-            std::shared_ptr<IVibratorCallback> vibrationCallback, globalCallback;
+            std::shared_ptr<IVibratorCallback> vibrationCallback;
             {
                 std::lock_guard lock(sharedThis->mMutex);
-                globalCallback = std::move(sharedThis->mGlobalVibrationCallback);
                 sharedThis->mIsVibrating = false;
-                // make sure any delayed call will not trigger this again.
-                sharedThis->mGlobalVibrationCallback = nullptr;
                 if (sharedThis->mVibrationCallback == callback) {
                     vibrationCallback = std::move(sharedThis->mVibrationCallback);
                     // make sure any delayed call will not trigger this again.
                     sharedThis->mVibrationCallback = nullptr;
-                } else {
-                    vibrationCallback = nullptr;
                 }
             }
             if (vibrationCallback) {
@@ -85,34 +80,8 @@ void Vibrator::dispatchVibrate(int32_t timeoutMs,
                     LOG(ERROR) << "Failed to call onComplete";
                 }
             }
-            if (globalCallback) {
-                LOG(VERBOSE) << "Notifying global callback onComplete";
-                if (!globalCallback->onComplete().isOk()) {
-                    LOG(ERROR) << "Failed to call onComplete";
-                }
-            }
         }
     }).detach();
-}
-
-void Vibrator::setGlobalVibrationCallback(const std::shared_ptr<IVibratorCallback>& callback) {
-    std::shared_ptr<IVibratorCallback> immediateCallback = nullptr;
-    {
-        std::lock_guard lock(mMutex);
-        if (mIsVibrating) {
-            mGlobalVibrationCallback = callback;
-        } else {
-            immediateCallback = callback;
-        }
-    }
-    if (immediateCallback) {
-        std::thread([callback] {
-            LOG(VERBOSE) << "Notifying global callback onComplete";
-            if (!callback->onComplete().isOk()) {
-                LOG(ERROR) << "Failed to call onComplete";
-            }
-        }).detach();
-    }
 }
 
 ndk::ScopedAStatus Vibrator::getCapabilities(int32_t* _aidl_return) {
@@ -142,29 +111,19 @@ ndk::ScopedAStatus Vibrator::getCapabilities(int32_t* _aidl_return) {
 
 ndk::ScopedAStatus Vibrator::off() {
     LOG(VERBOSE) << "Vibrator off";
-    std::shared_ptr<IVibratorCallback> callback, globalCallback;
+    std::shared_ptr<IVibratorCallback> callback;
     {
         std::lock_guard lock(mMutex);
         callback = std::move(mVibrationCallback);
-        globalCallback = std::move(mGlobalVibrationCallback);
         mIsVibrating = false;
-        // make sure any delayed call will not trigger these again.
+        // make sure any delayed call will not trigger this again.
         mVibrationCallback = nullptr;
-        mGlobalVibrationCallback = nullptr;
     }
-    if (callback || globalCallback) {
-        std::thread([callback, globalCallback] {
-            if (callback) {
-                LOG(VERBOSE) << "Notifying callback onComplete";
-                if (!callback->onComplete().isOk()) {
-                    LOG(ERROR) << "Failed to call onComplete";
-                }
-            }
-            if (globalCallback) {
-                LOG(VERBOSE) << "Notifying global callback onComplete";
-                if (!globalCallback->onComplete().isOk()) {
-                    LOG(ERROR) << "Failed to call onComplete";
-                }
+    if (callback) {
+        std::thread([callback] {
+            LOG(VERBOSE) << "Notifying callback onComplete";
+            if (!callback->onComplete().isOk()) {
+                LOG(ERROR) << "Failed to call onComplete";
             }
         }).detach();
     }

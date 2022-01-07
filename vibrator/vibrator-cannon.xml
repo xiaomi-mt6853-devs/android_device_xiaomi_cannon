@@ -4,9 +4,4 @@
         <version>4</version>
         <fqname>IVibrator/default</fqname>
     </hal>
-    <hal format="aidl">
-        <name>android.hardware.vibrator</name>
-        <version>4</version>
-        <fqname>IVibratorManager/default</fqname>
-    </hal>
 </manifest>

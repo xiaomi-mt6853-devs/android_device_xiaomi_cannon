@@ -7,9 +7,6 @@
 vibrator_cannon_impl_libs = [
     "libbase",
     "libbinder_ndk",
-    "libfmq",
-    "libutils",
-    "libcutils",
     "android.hardware.vibrator-V4-ndk",
     "android.hardware.common-V2-ndk",
     "android.hardware.common.fmq-V1-ndk",
@@ -22,9 +19,7 @@ cc_library_static {
     shared_libs: vibrator_cannon_impl_libs,
     export_include_dirs: ["include"],
     srcs: [
-        "VibrationSession.cpp",
         "Vibrator.cpp",
-        "VibratorManager.cpp",
     ],
 }
 
