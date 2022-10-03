@@ -55,6 +55,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.hardware.gnss-V1-ndk_platform.so', 'android.hardware.gnss-V1-ndk.so'),
     'vendor/bin/hw/vendor.microtrust.hardware.se@1.0-service': blob_fixup()
         .replace_needed('ls_client.so', 'ls_client_stock.so'),
+    'vendor/lib/hw/audio.primary.mt6853.so': blob_fixup()
+        .replace_needed('libalsautils.so', 'libalsautils-v31.so'),
     'vendor/bin/mnld': blob_fixup()
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so')
         .replace_needed('libmnl.so', 'libmnl_mtk.so'),
