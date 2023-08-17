@@ -1358,7 +1358,7 @@ vendor/etc/init/fuelgauged_nvram_init.rc
 vendor/lib/libfgauge_gm30.so
 
 # GNSS (LPPe) - from Pacman C5.0-261112-1938
-system_ext/priv-app/LPPeService/LPPeService.apk|24397724a95455697505ca2b7c62fd36b77b1213|d136d4d312fdd5a75c57e86aefb7082aa70cc5d6
+system_ext/priv-app/LPPeService/LPPeService.apk|24397724a95455697505ca2b7c62fd36b77b1213|77809656bfa79e5d07cde9004b035ccf7c1242c5
 
 # GPS
 vendor/bin/hw/android.hardware.gnss-service.mediatek
