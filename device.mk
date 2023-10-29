@@ -464,7 +464,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     wpa_supplicant \
     hostapd \
-    android.hardware.wifi@1.0-service-lazy
+    android.hardware.wifi-service
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
