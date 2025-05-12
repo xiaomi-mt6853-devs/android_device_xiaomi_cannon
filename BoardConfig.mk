@@ -109,7 +109,7 @@ TARGET_COPY_OUT_VENDOR := vendor
 BOARD_HAS_MTK_HARDWARE := true
 
 # Init
-TARGET_INIT_VENDOR_LIB := //$(DEVICE_PATH):init_cannon
+$(call soong_config_set,libinit,vendor_init_lib,//$(DEVICE_PATH):init_cannon)
 TARGET_RECOVERY_DEVICE_MODULES := init_cannon
 
 # Properties
