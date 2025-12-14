@@ -262,6 +262,7 @@ PRODUCT_PACKAGES += \
     CannonCNWifiOverlay \
     CannonGLSettingsProviderOverlay \
     CannonGLWifiOverlay \
+    Launcher3DeviceOverlay \
     NcmTetheringOverlay
 
 PRODUCT_ENFORCE_RRO_TARGETS := *

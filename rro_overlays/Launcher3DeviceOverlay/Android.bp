@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "Launcher3DeviceOverlay",
+    vendor: true
+}
