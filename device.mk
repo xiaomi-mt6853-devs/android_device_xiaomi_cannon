@@ -341,6 +341,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/apns-conf.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/apns-conf.xml
 
+# ION
+$(call soong_config_set_bool,libion,legacy_impl,true)
+
 # FM Radio
 PRODUCT_PACKAGES += \
     FMRadio
