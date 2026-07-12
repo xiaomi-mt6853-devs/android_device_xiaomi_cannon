@@ -172,6 +172,24 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     'vendor/bin/hw/mtkfusionrild': blob_fixup()
         .add_needed('libutils-v32.so'),
+    (
+        'vendor/lib64/lib3a.ae.so',
+        'vendor/lib64/lib3a.af.core.so',
+        'vendor/lib64/lib3a.awb.core.so',
+    ): blob_fixup()
+        .add_needed('libdemangle.so'),
+    'vendor/lib64/lib3a.flash.so': blob_fixup()
+        .add_needed('liblog.so')
+        .add_needed('libdemangle.so'),
+    (
+        'vendor/lib64/lib3a.ae.stat.so',
+        'vendor/lib64/lib3a.sensors.color.so',
+        'vendor/lib64/lib3a.sensors.flicker.so',
+        'vendor/lib64/libaaa_ltm.so',
+        'vendor/lib64/libSQLiteModule_VER_ALL.so',
+        'vendor/lib64/libteei_daemon_vfs.so',
+    ): blob_fixup()
+        .add_needed('liblog.so'),
     'vendor/lib64/libmtkcam_featurepolicy.so': blob_fixup()
         .binary_regex_replace(
             b'\xe8\x87\x40\xb9',
