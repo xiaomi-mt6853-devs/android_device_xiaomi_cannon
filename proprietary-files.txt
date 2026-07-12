@@ -1261,7 +1261,6 @@ vendor/etc/virtual-spn-conf-by-efspn.xml
 vendor/etc/virtual-spn-conf-by-imsi.xml
 
 # Sensors
-vendor/lib64/hw/android.hardware.sensors@2.X-subhal-mediatek.so
 vendor/lib64/hw/sensors.mt6853.so
 vendor/lib64/hw/sensors.touch.detect.so
 vendor/lib64/libhfmanager.so
