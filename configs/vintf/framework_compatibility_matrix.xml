@@ -15,14 +15,6 @@
         <instance>default</instance>
     </interface>
 </hal>
-<hal format="hidl" optional="true">
-    <name>android.hardware.bluetooth</name>
-    <version>1.0-1</version>
-    <interface>
-        <name>IBluetoothHci</name>
-        <instance>default</instance>
-    </interface>
-</hal>
 <hal format="aidl" optional="true">
     <name>android.hardware.bluetooth.audio</name>
     <version>2</version>
