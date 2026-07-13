@@ -107,7 +107,6 @@ TARGET_COPY_OUT_VENDOR := vendor
 
 # Platform
 BOARD_HAS_MTK_HARDWARE := true
-BOARD_HAVE_MTK_FM := true
 
 # Init
 TARGET_INIT_VENDOR_LIB := //$(DEVICE_PATH):init_cannon
