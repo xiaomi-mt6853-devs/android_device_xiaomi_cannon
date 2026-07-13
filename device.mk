@@ -399,7 +399,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.mt6853:$(TARGET_COPY_OUT_RAMDISK)/fstab.mt6853
 
 # Properties
-include $(LOCAL_PATH)/configs/vendor_logtag.mk
+include hardware/mediatek/configs/properties/vendor_logtag.mk
 PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
 
 # Shipping API level
