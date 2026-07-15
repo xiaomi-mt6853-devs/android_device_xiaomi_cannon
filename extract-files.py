@@ -47,8 +47,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/bin/hw/camerahalserver',
     ): blob_fixup()
         .replace_needed('libutils.so', 'libutils-v32.so'),
-    'vendor/bin/mtk_agpsd': blob_fixup()
-        .replace_needed('libcrypto.so', 'libcrypto-v32.so'),
     'vendor/bin/mnld': blob_fixup()
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so')
         .replace_needed('libmnl.so', 'libmnl_mtk.so'),

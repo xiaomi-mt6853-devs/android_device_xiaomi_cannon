@@ -1410,7 +1410,6 @@ system/priv-app/LPPeService/LPPeService.apk|e968a4055b133f89335380a010ea7a9a4900
 vendor/bin/hw/android.hardware.gnss-service.mediatek
 vendor/bin/lbs_hidl_service
 vendor/bin/mnld
-vendor/bin/mtk_agpsd
 vendor/etc/init/android.hardware.gnss-service.mediatek.rc
 vendor/etc/init/init.gps_drv.rc
 vendor/etc/init/lbs_hidl_service.rc
@@ -1427,6 +1426,9 @@ vendor/lib64/libDR.so
 vendor/lib64/libapmonitor_vendor.so
 vendor/lib64/libmnl.so:vendor/lib64/libmnl_mtk.so;FIX_SONAME
 vendor/lib64/vendor.mediatek.hardware.apmonitor@2.0.so
+
+# GPS - from selene-user 13 TP1A.220624.014 V14.0.6.0.TKUMIXM release-keys
+vendor/bin/mtk_agpsd|f7dc331a445724bcac7d3c461e8790e4001806f9
 
 # GPS configs
 vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_ATnT_Mexico.xml
