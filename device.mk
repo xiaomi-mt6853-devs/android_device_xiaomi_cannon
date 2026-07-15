@@ -263,6 +263,8 @@ PRODUCT_PACKAGES += \
     libpcap.vendor
 
 # Overlays
+$(call inherit-product, hardware/mediatek/overlay/mssi.mk)
+
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay \
     $(LOCAL_PATH)/overlay-lineage
@@ -272,6 +274,9 @@ PRODUCT_PACKAGES += \
     CannonGLSettingsProviderOverlay
 
 PRODUCT_ENFORCE_RRO_TARGETS := *
+
+# Platform
+TARGET_BOARD_PLATFORM := mt6853
 
 # Power
 PRODUCT_COPY_FILES += \
@@ -373,6 +378,9 @@ PRODUCT_PACKAGES += \
 # Public libraries
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
+
+# RIL
+ENABLE_VENDOR_RIL_SERVICE := true
 
 # Rootdir
 PRODUCT_PACKAGES += \
@@ -478,10 +486,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libkeystore-wifi-hidl \
     libkeystore-engine-wifi-hidl
-
-PRODUCT_PACKAGES += \
-    WifiResOverlay \
-    TetheringResOverlay
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
