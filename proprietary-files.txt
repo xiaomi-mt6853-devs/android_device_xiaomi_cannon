@@ -963,20 +963,23 @@ vendor/lib64/hw/gatekeeper.beanpod.so
 vendor/lib64/hw/libSoftGatekeeper.so
 
 # Keymaster
-vendor/bin/hw/android.hardware.keymaster@4.1-service.beanpod
 vendor/bin/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-service
 vendor/bin/bp_kmsetkey_ca
 vendor/bin/teei_daemon
-vendor/etc/init/android.hardware.keymaster@4.1-service.beanpod.rc
 vendor/etc/init/microtrust.bp_kmsetkey_ca.rc
 vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc
 vendor/lib64/hw/kmsetkey.beanpod.so
 vendor/lib64/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-impl.so
-vendor/lib64/libTEECommon.so
 vendor/lib64/libkmsetkey.so
 vendor/lib64/libteei_daemon_vfs.so
 vendor/lib64/vendor.mediatek.hardware.keymaster_attestation@1.0.so
 vendor/lib64/vendor.mediatek.hardware.keymaster_attestation@1.1.so
+
+# Keymaster - from selene-user 13 TP1A.220624.014 V14.0.6.0.TKUMIXM release-keys
+vendor/bin/hw/android.hardware.keymaster@4.1-service.beanpod|accd31189fe22ebcb175cf9e4f3793eb35787bf2
+vendor/etc/init/android.hardware.keymaster@4.1-service.beanpod.rc|3d16915806df3134f1d220c21ef56d7b9964dc31
+vendor/lib/libTEECommon.so|626e2b259cde0b2040d89af7593bb0d66c9dbe33
+vendor/lib64/libTEECommon.so|e05e083e68f6ff206066ff97a687188e6f7d52c3
 
 # Media
 system/lib64/libvcodec_cap.so
