@@ -177,6 +177,9 @@ blob_fixups: blob_fixups_user_type = {
             b'\xe8\x87\x40\xb9',
             b'\x28\x02\x80\x52',
         ),
+    'vendor/lib64/libvidhance.so': blob_fixup()
+        .add_needed('libcomparetf2_shim.so')
+        .add_needed('libdemangle.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
