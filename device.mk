@@ -464,6 +464,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     wpa_supplicant \
     hostapd \
+    libwifi-hal-wrapper \
     android.hardware.wifi-service
 
 # Soong namespaces
