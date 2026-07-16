@@ -45,10 +45,7 @@ blob_fixups: blob_fixups_user_type = {
         .apktool_patch('blob-patches/LPPeService'),
     'system_ext/priv-app/ImsService/ImsService.apk': blob_fixup()
         .apktool_patch('blob-patches'),
-    (
-        'vendor/bin/hw/android.hardware.thermal@2.0-service.mtk',
-        'vendor/bin/hw/camerahalserver',
-    ): blob_fixup()
+    'vendor/bin/hw/camerahalserver': blob_fixup()
         .replace_needed('libutils.so', 'libutils-v32.so'),
     (
         'vendor/bin/hw/android.hardware.gnss-service.mediatek',
