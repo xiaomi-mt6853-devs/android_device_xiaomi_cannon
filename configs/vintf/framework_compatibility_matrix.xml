@@ -16,14 +16,6 @@
     </interface>
 </hal>
 <hal format="hidl" optional="true">
-    <name>android.hardware.biometrics.fingerprint</name>
-    <version>2.0-3</version>
-    <interface>
-        <name>IBiometricsFingerprint</name>
-        <instance>default</instance>
-    </interface>
-</hal>
-<hal format="hidl" optional="true">
     <name>android.hardware.bluetooth</name>
     <version>1.0-1</version>
     <interface>
