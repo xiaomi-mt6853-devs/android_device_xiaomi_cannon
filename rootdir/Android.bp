@@ -27,6 +27,13 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "init.mt6853.power.rc",
+    src: "etc/init.mt6853.power.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
     name: "init.mt6853.usb.rc",
     src: "etc/init.mt6853.usb.rc",
     sub_dir: "init/hw",
