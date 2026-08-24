@@ -382,6 +382,7 @@ PRODUCT_PACKAGES += \
     init.connectivity.rc \
     init.modem.rc \
     init.mt6853.rc \
+    init.mt6853.power.rc \
     init.mt6853.usb.rc \
     init.project.rc \
     init.sensor_2_0.rc \
