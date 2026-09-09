@@ -1,4 +1,4 @@
-<manifest version="4.0" type="device" target-level="4">
+<manifest version="4.0" type="device" target-level="7">
     <hal format="hidl">
         <name>android.hardware.audio</name>
         <transport>hwbinder</transport>
