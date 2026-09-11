@@ -43,8 +43,10 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libutils.so', 'libutils-v32.so'),
     'vendor/bin/mtk_agpsd': blob_fixup()
         .replace_needed('libcrypto.so', 'libcrypto-v32.so'),
+    'vendor/bin/mnld': blob_fixup()
+        .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so')
+        .replace_needed('libmnl.so', 'libmnl_mtk.so'),
     (
-        'vendor/bin/mnld',
         'vendor/lib/libaalservice.so',
         'vendor/lib/librgbwlightsensor.so',
         'vendor/lib64/libaalservice.so',
@@ -52,6 +54,8 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/librgbwlightsensor.so',
     ): blob_fixup()
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so'),
+    'vendor/lib64/libmnl_mtk.so': blob_fixup()
+        .add_needed('libcutils.so'),
     (
         'vendor/lib/hw/vendor.mediatek.hardware.pq@2.13-impl.so',
         'vendor/lib64/hw/vendor.mediatek.hardware.pq@2.13-impl.so',
