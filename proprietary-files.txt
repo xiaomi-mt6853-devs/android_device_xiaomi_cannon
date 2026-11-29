@@ -1135,8 +1135,6 @@ vendor/lib64/libteeclientjni@1.1.so
 vendor/lib64/wechat.beanpod.so
 
 # Power
-vendor/etc/cgroups.json
-vendor/etc/task_profiles.json
 vendor/lib/libpower_timer.so
 vendor/lib64/libpower_timer.so
 vendor/lib64/libpowerhalwrap_vendor.so
