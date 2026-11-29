@@ -5,21 +5,21 @@
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
       "Values": [
         "9999999",
-        "1800000",
-        "1625000",
+        "2000000",
+        "1916000",
+        "1812000",
+        "1750000",
+        "1645000",
         "1500000",
-        "1450000",
-        "1375000",
-        "1325000",
-        "1275000",
-        "1175000",
-        "1100000",
-        "1050000",
-        "999000",
-        "950000",
-        "900000",
-        "850000",
-        "774000",
+        "1393000",
+        "1287000",
+        "1128000",
+        "1048000",
+        "968000",
+        "862000",
+        "756000",
+        "703000",
+        "650000",
         "500000"
       ],
       "DefaultIndex": 0,
@@ -29,21 +29,21 @@
       "Name": "CPULittleClusterMinFreq",
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
       "Values": [
-        "1800000",
-        "1625000",
+        "2000000",
+        "1916000",
+        "1812000",
+        "1750000",
+        "1645000",
         "1500000",
-        "1450000",
-        "1375000",
-        "1325000",
-        "1275000",
-        "1175000",
-        "1100000",
-        "1050000",
-        "999000",
-        "950000",
-        "900000",
-        "850000",
-        "774000",
+        "1393000",
+        "1287000",
+        "1128000",
+        "1048000",
+        "968000",
+        "862000",
+        "756000",
+        "703000",
+        "650000",
         "500000"
       ],
       "ResetOnInit": true
@@ -53,22 +53,22 @@
       "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq",
       "Values": [
         "9999999",
-        "2000000",
-        "1950000",
-        "1900000",
-        "1850000",
-        "1800000",
-        "1710000",
-        "1621000",
-        "1532000",
-        "1443000",
-        "1354000",
-        "1295000",
-        "1176000",
-        "1087000",
-        "998000",
-        "909000",
-        "850000"        
+        "2400000",
+        "2306000",
+        "2210000",
+        "2118000",
+        "1993000",
+        "1837000",
+        "1650000",
+        "1534000",
+        "1418000",
+        "1274000",
+        "1129000",
+        "1042000",
+        "985000",
+        "898000",
+        "840000",
+        "725000"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -77,28 +77,28 @@
       "Name": "CPUBigClusterMinFreq",
       "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq",
       "Values": [
-        "2000000",
-        "1950000",
-        "1900000",
-        "1850000",
-        "1800000",
-        "1710000",
-        "1621000",
-        "1532000",
-        "1443000",
-        "1354000",
-        "1295000",
-        "1176000",
-        "1087000",
-        "998000",
-        "909000",
-        "850000"
+        "2400000",
+        "2306000",
+        "2210000",
+        "2118000",
+        "1993000",
+        "1837000",
+        "1650000",
+        "1534000",
+        "1418000",
+        "1274000",
+        "1129000",
+        "1042000",
+        "985000",
+        "898000",
+        "840000",
+        "725000"
       ],
       "ResetOnInit": true
     },
     {
       "Name": "GPUSchedMode",
-      "Path": "/sys/devices/platform/13040000.mali/js_ctx_scheduling_mode",
+      "Path": "/sys/devices/platform/13000000.mali/js_ctx_scheduling_mode",
       "Values": [
         "0",
         "1"
@@ -108,7 +108,7 @@
     },
     {
       "Name": "GPUSchedPeriod",
-      "Path": "/sys/devices/platform/13040000.mali/js_scheduling_period",
+      "Path": "/sys/devices/platform/13000000.mali/js_scheduling_period",
       "Values": [
         "100",
         "75",
@@ -120,7 +120,7 @@
     },
     {
       "Name": "GPUDVFSInterval",
-      "Path": "/sys/devices/platform/13040000.mali/dvfs_period",
+      "Path": "/sys/devices/platform/13000000.mali/dvfs_period",
       "Values": [
         "100",
         "75",
@@ -134,7 +134,7 @@
       "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
       "Values": [
         "0",
-        "2"
+        "999"
       ],
       "ResetOnInit": true
     },
@@ -182,7 +182,7 @@
     },
     {
       "Name": "PowerHALMainState",
-      "Path": "vendor.powerhal.state",
+      "Path": "vendor.mediatek.powerhal.state",
       "Values": [
         "SUSTAINED_PERFORMANCE",
         ""
@@ -191,7 +191,7 @@
     },
     {
       "Name": "PowerHALAudioState",
-      "Path": "vendor.powerhal.audio",
+      "Path": "vendor.mediatek.powerhal.audio",
       "Values": [
         "AUDIO_STREAMING_LOW_LATENCY",
         ""
@@ -200,7 +200,7 @@
     },
     {
       "Name": "PowerHALRenderingState",
-      "Path": "vendor.powerhal.rendering",
+      "Path": "vendor.mediatek.powerhal.rendering",
       "Values": [
         "EXPENSIVE_RENDERING",
         ""
@@ -213,13 +213,13 @@
       "PowerHint": "DISPLAY_CHANGE",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 1250,
-      "Value": "1800000"
+      "Value": "1812000"
     },
     {
       "PowerHint": "DISPLAY_CHANGE",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 1250,
-      "Value": "1850000"
+      "Value": "1837000"
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",
@@ -243,7 +243,7 @@
       "PowerHint": "INTERACTION",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 0,
-      "Value": "1443000"
+      "Value": "1418000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -261,13 +261,13 @@
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 3000,
-      "Value": "2000000"
+      "Value": "1993000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 3000,
-      "Value": "1800000"
+      "Value": "1812000"
     },
     {
       "PowerHint": "LAUNCH",
