@@ -2,9 +2,6 @@
 set_prop(mtk_hal_camera, vendor_camera_prop)
 get_prop(mtk_hal_camera, vendor_camera_prop)
 
-# Allow mtk_hal_camera to rw camera device
-allow mtk_hal_camera camera_device:chr_file rw_file_perms;
-
 binder_call(mtk_hal_camera, mtk_hal_neuralnetworks)
 
 # Allow mtk_hal_camera to read camera persist files
