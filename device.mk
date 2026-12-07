@@ -404,6 +404,7 @@ include $(LOCAL_PATH)/configs/vendor_logtag.mk
 PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
 
 # Shipping API level
+BOARD_SHIPPING_API_LEVEL := 30
 PRODUCT_SHIPPING_API_LEVEL := 29
 
 # Seccomp policy
