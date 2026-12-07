@@ -341,8 +341,9 @@ on post-fs-data
     chown audioserver audio /sys/bus/platform/devices/rt5509_param.1/prop_param
 
     #Aw8622 haptic
-    chmod 0666 /sys/devices/platform/haptic_pwm/activate
-    chmod 0666 /sys/devices/platform/haptic_pwm/duration
+    chown system system /sys/class/leds/vibrator/activate
+    chown system system /sys/class/leds/vibrator/duration
+    chown system system /sys/class/leds/vibrator/state
 
     #Make MTU adjusting
     write /proc/sys/net/ipv4/tcp_mtu_probing 1
