@@ -279,10 +279,7 @@ PRODUCT_BOOT_JARS += \
     mediatek-framework \
     mediatek-services \
     mediatek-telecom-common \
-    mediatek-telephony-common \
-    mediatek-telephony-base \
-    mediatek-ims-common \
-    mediatek-ims-base
+    mediatek-telephony-common
 
 # Power
 PRODUCT_COPY_FILES += \

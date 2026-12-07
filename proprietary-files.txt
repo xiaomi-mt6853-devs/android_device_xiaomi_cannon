@@ -993,8 +993,6 @@ vendor/lib64/libTEECommon.so|e05e083e68f6ff206066ff97a687188e6f7d52c3
 
 # Media
 system/lib64/libstagefright_bufferqueue_helper.so:vendor/lib64/libstagefright_bufferqueue_helper-v31.so;FIX_SONAME
-system/lib64/libvcodec_cap.so
-system/lib64/libvcodec_capenc.so
 vendor/bin/hw/android.hardware.media.c2@1.2-mediatek
 vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b
 vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc
@@ -1245,30 +1243,44 @@ vendor/lib64/libviamipc-ril.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex@2.0.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex@3.0.so
 
-# Radio (IMS)
-system/bin/vtservice
-system/etc/init/init.vtservice.rc
-system/lib64/libcomutils.so
-system/lib64/libimsma.so
-system/lib64/libimsma_adapt.so
-system/lib64/libimsma_rtp.so
-system/lib64/libimsma_socketwrapper.so
-system/lib64/libmtk_vt_service.so
-system/lib64/libmtk_vt_wrapper.so
-system/lib64/libmtkavenhancements.so
-system/lib64/libsignal.so
-system/lib64/libsink.so
-system/lib64/libsource.so
-system/lib64/libvt_avsync.so
-system/priv-app/ImsService/ImsService.apk|0d75f5de1610e5cdea7cc45d9efc24d54d9cdfdd
-system_ext/lib/vendor.mediatek.hardware.videotelephony@1.0.so
-system_ext/lib64/vendor.mediatek.hardware.videotelephony@1.0.so
+# IMS
 vendor/bin/hw/vtservice_hidl
 vendor/etc/init/init.vtservice_hidl.rc
 vendor/lib/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
 vendor/lib/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
 vendor/lib64/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
 vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
+
+# Radio (IMS) - from Pacman B4.1-260813-0941
+system_ext/bin/vtservice|4a8759f67cc4f238983c57193d88d1cc13956e06
+system_ext/etc/init/init.vtservice.rc|50a2249906edc06059b443513db47a2ddc0490dc
+system_ext/etc/sysconfig/com.mediatek.ims.config.xml|6899a013c6dfd293b616be7dde19b0f1455ce3a6
+system_ext/framework/mediatek-ims-base.jar:system/framework/mediatek-ims-base.jar;BOOT_JAR|379037af7466fd3a25afd95cedecdfe005afe839
+system_ext/framework/mediatek-ims-extension-plugin.jar|a355792e0ad157f927df2a3f9a36c0196e828cd6
+system_ext/framework/mediatek-telephony-base.jar:system/framework/mediatek-telephony-base.jar;BOOT_JAR|138a5b5600a8a46e8d407d2654bee0c21d742624
+system_ext/lib/libmtk_vt_wrapper.so|4377acf57cc309234157e69c3197bd4d9ea7f691
+system_ext/lib/libvcodec_cap.so|8f16190d071b853d811554b322ba18aa8e5c140b
+system_ext/lib/libvcodec_capenc.so|7c861e46b8e6f1df39814154e9ca8a348a52a5c1
+system_ext/lib/vendor.mediatek.hardware.videotelephony-V1-ndk.so|f433d984183829d45124e80651e0237083690d22
+system_ext/lib/vendor.mediatek.hardware.videotelephony@1.0.so|075a7addbac72615bccd700cbfb1b87583dfc598
+system_ext/lib64/libcomutils.so|a2b7e7ed78b1d609f8c6ccbbfc5d59d12ad55a09
+system_ext/lib64/libimsma.so|42431f6f0a71881aeae103e03bb4a91ca0cb0e2a
+system_ext/lib64/libimsma_adapt.so|2d19ab68fa39b9f4eb24be744ae18ca98f70b767
+system_ext/lib64/libimsma_rtp.so|6574294e15fa79920afc7fa86c24e5bc98beef6f
+system_ext/lib64/libimsma_socketwrapper.so|fc633e26c872cfd795fa40ab8cea4ca7cdd748b2
+system_ext/lib64/libmtk_vt_service.so|bb983dc90deba3901d2151634c7626737dc46ec3
+system_ext/lib64/libmtk_vt_wrapper.so|d94b88ad574507397ee2a58c5a7cb012e91ab91c
+system_ext/lib64/libsignal.so|38ab61c18cedce065ff16cbc71dbdf15681538f3
+system_ext/lib64/libsink.so|f4b755e06b7cb6698839c01e0b7abbad595393a4
+system_ext/lib64/libsource.so|c3cc681e00ee44dc2d132d27ad65a3707d11f2d0
+system_ext/lib64/libvcodec_cap.so|55ae86b76923218bf937205945e7cccc0a95ff8b
+system_ext/lib64/libvcodec_capenc.so|013f0131a424f8c2fc3815b02e466bc03a197324
+system_ext/lib64/libvt_avsync.so|769fde91710ad6dc7d757fefd8aa0524090e17b1
+system_ext/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so|8b13966bdf703d2eae99d4f65a2e77fbd939064c
+system_ext/lib64/vendor.mediatek.hardware.videotelephony@1.0.so|93f6c2616998737cc11a27bdee3fc646e6f4b7ce
+system_ext/priv-app/ImsService/ImsService.apk|2ab7de89728b43c3bf78a395153323e12470264d
+system_ext/priv-app/MtkGbaService/MtkGbaService.apk|f7b8f38c7fb81dd47c30d6feee63ce8ff2f00fd4
+system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk|d20b88c787fed1348ae8709bf24e99537067ac6d
 
 # Radio configs
 vendor/etc/device_sar_config.xml
@@ -1476,12 +1488,8 @@ vendor/lib64/vendor.mediatek.hardware.engineermode@1.3.so
 # Mediatek
 system/framework/mediatek-common.jar
 system/framework/mediatek-framework.jar
-system/framework/mediatek-ims-base.jar
-system/framework/mediatek-ims-common.jar
-system/framework/mediatek-ims-extension-plugin.jar
 system/framework/mediatek-services.jar
 system/framework/mediatek-telecom-common.jar
-system/framework/mediatek-telephony-base.jar
 system/framework/mediatek-telephony-common.jar
 vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service
 vendor/bin/dconfig
