@@ -207,7 +207,6 @@ vendor/lib64/libbt-vendor.so
 
 # Camera
 vendor/bin/hw/camerahalserver
-vendor/bin/rttv
 vendor/etc/init/camerahalserver.rc
 vendor/lib64/hw/vendor.mediatek.hardware.camera.atms@1.0-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.camera.bgservice@1.1-impl.so
