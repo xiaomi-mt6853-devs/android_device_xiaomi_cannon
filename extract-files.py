@@ -154,10 +154,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libsfplugin_ccodec_utils-v31.so',
     ): blob_fixup()
         .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so'),
-    (
-        'vendor/lib/hw/vendor.mediatek.hardware.pq@2.13-impl.so',
-        'vendor/lib64/hw/vendor.mediatek.hardware.pq@2.13-impl.so',
-    ): blob_fixup()
+    'vendor/lib64/hw/vendor.mediatek.hardware.pq@2.13-impl.so': blob_fixup()
         .replace_needed('libutils.so', 'libutils-v32.so'),
     'vendor/lib64/libmtkcam_featurepolicy.so': blob_fixup()
         .binary_regex_replace(

@@ -772,7 +772,6 @@ vendor/lib/egl/libMEOW_qt.so
 vendor/lib/egl/libMEOW_trace.so
 vendor/lib/hw/android.hardware.graphics.allocator@4.0-impl-mediatek.so
 vendor/lib/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so
-vendor/lib/hw/vendor.mediatek.hardware.pq@2.13-impl.so
 vendor/lib/hw/vulkan.mali.so
 vendor/lib/mt6853/libaiselector.so:vendor/lib/libaiselector.so
 vendor/lib/mt6853/libdpframework.so:vendor/lib/libdpframework.so
@@ -1405,7 +1404,6 @@ vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so
 
 # Mediatek
 vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service
-vendor/bin/dconfig
 vendor/bin/dexecutor
 vendor/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc
 vendor/lib/hw/vendor.mediatek.hardware.mms@1.6-impl.so
