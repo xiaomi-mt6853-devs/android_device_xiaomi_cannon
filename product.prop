@@ -3,8 +3,8 @@ ro.bpf.kver_override=5.10.239
 
 # FM Radio
 ro.fm.chip=0x6631
-ro.fm.band=1
-ro.fm.low_band=875
+ro.fm.band=3
+ro.fm.low_band=760
 ro.fm.high_band=1080
 ro.fm.seek_space=1
 ro.fm.max_scan_num=40
