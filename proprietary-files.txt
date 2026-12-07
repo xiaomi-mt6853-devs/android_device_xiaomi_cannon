@@ -8,6 +8,9 @@ vendor/lib64/libapu_mdw.so
 vendor/lib64/libapu_mdw_batch.so
 vendor/lib64/libapusys.so
 vendor/lib64/libapusys_edma.so
+vendor/lib64/libcodec2_hidl@1.0.so:vendor/lib64/libcodec2_hidl@1.0-v31.so;FIX_SONAME
+vendor/lib64/libcodec2_vndk.so:vendor/lib64/libcodec2_vndk-v31.so;FIX_SONAME
+vendor/lib64/libsfplugin_ccodec_utils.so:vendor/lib64/libsfplugin_ccodec_utils-v31.so;FIX_SONAME
 vendor/lib64/vendor.mediatek.hardware.apuware.apusys@2.0.so
 vendor/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
 vendor/lib64/vendor.mediatek.hardware.apuware.xrp@2.0.so
@@ -32,6 +35,8 @@ vendor/lib/libaurisysdemo.so
 vendor/lib/libawinicsmartpaparse.so
 vendor/lib/libbessound_hd_mtk_vendor.so
 vendor/lib/libblisrc32_vendor.so
+vendor/lib/libcodec2_hidl@1.0.so:vendor/lib/libcodec2_hidl@1.0-v31.so;FIX_SONAME
+vendor/lib/libcodec2_vndk.so:vendor/lib/libcodec2_vndk-v31.so;FIX_SONAME
 vendor/lib/libcvsd_mtk.so
 vendor/lib/libfvaudio.so
 vendor/lib/libmisound.so
@@ -39,6 +44,7 @@ vendor/lib/libnxp_extamp_intf.so
 vendor/lib/libnxprecord.so
 vendor/lib/libnxpspeech.so
 vendor/lib/librt_extamp_intf.so
+vendor/lib/libsfplugin_ccodec_utils.so:vendor/lib/libsfplugin_ccodec_utils-v31.so;FIX_SONAME
 vendor/lib/libspeech_enh_lib.so
 vendor/lib/libspeechparser_vendor.so
 vendor/lib/libvow_ap_test_aa.so
@@ -986,6 +992,7 @@ vendor/lib/libTEECommon.so|626e2b259cde0b2040d89af7593bb0d66c9dbe33
 vendor/lib64/libTEECommon.so|e05e083e68f6ff206066ff97a687188e6f7d52c3
 
 # Media
+system/lib64/libstagefright_bufferqueue_helper.so:vendor/lib64/libstagefright_bufferqueue_helper-v31.so;FIX_SONAME
 system/lib64/libvcodec_cap.so
 system/lib64/libvcodec_capenc.so
 vendor/bin/hw/android.hardware.media.c2@1.2-mediatek
@@ -1010,13 +1017,13 @@ vendor/lib/libOpenCL.so
 vendor/lib/libadpcmdec_mtk.so
 vendor/lib/libalacdec_mtk.so
 vendor/lib/libbwc.so
-vendor/lib/libcodec2_hidl@1.1.so
-vendor/lib/libcodec2_hidl@1.2.so
-vendor/lib/libcodec2_hidl_plugin.so
+vendor/lib/libcodec2_hidl@1.1.so:vendor/lib/libcodec2_hidl@1.1-v31.so;FIX_SONAME
+vendor/lib/libcodec2_hidl@1.2.so:vendor/lib/libcodec2_hidl@1.2-v31.so;FIX_SONAME
+vendor/lib/libcodec2_hidl_plugin.so:vendor/lib/libcodec2_hidl_plugin-v31.so;FIX_SONAME
 vendor/lib/libcodec2_mtk_c2store.so
 vendor/lib/libcodec2_mtk_vdec.so
 vendor/lib/libcodec2_mtk_venc.so
-vendor/lib/libcodec2_soft_common.so
+vendor/lib/libcodec2_soft_common.so:vendor/lib/libcodec2_soft_common-v31.so;FIX_SONAME
 vendor/lib/libcodec2_soft_mtk_alacdec.so
 vendor/lib/libcodec2_soft_mtk_apedec.so
 vendor/lib/libcodec2_soft_mtk_imaadpcmdec.so
@@ -1056,13 +1063,13 @@ vendor/lib64/libOpenCL.so
 vendor/lib64/libadpcmdec_mtk.so
 vendor/lib64/libalacdec_mtk.so
 vendor/lib64/libbwc.so
-vendor/lib64/libcodec2_hidl@1.1.so
-vendor/lib64/libcodec2_hidl@1.2.so
-vendor/lib64/libcodec2_hidl_plugin.so
+vendor/lib64/libcodec2_hidl@1.1.so:vendor/lib64/libcodec2_hidl@1.1-v31.so;FIX_SONAME
+vendor/lib64/libcodec2_hidl@1.2.so:vendor/lib64/libcodec2_hidl@1.2-v31.so;FIX_SONAME
+vendor/lib64/libcodec2_hidl_plugin.so:vendor/lib64/libcodec2_hidl_plugin-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_mtk_c2store.so
 vendor/lib64/libcodec2_mtk_vdec.so
 vendor/lib64/libcodec2_mtk_venc.so
-vendor/lib64/libcodec2_soft_common.so
+vendor/lib64/libcodec2_soft_common.so:vendor/lib64/libcodec2_soft_common-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_soft_mtk_alacdec.so
 vendor/lib64/libcodec2_soft_mtk_apedec.so
 vendor/lib64/libcodec2_soft_mtk_imaadpcmdec.so
@@ -1446,6 +1453,7 @@ system/lib/libem_aoltest_jni.so
 system/lib/libem_support_jni.so
 system/lib/libem_usb_jni.so
 system/lib/libem_wifi_jni.so
+system/lib/libstagefright_bufferqueue_helper.so:vendor/lib/libstagefright_bufferqueue_helper-v31.so;FIX_SONAME
 system/lib64/libaudio_param_parser-sys.so
 system/lib64/libaudioutilmtk.so
 system/lib64/libem_aoltest_jni.so
