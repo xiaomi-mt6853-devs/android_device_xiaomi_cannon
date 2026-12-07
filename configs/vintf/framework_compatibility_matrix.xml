@@ -335,14 +335,6 @@
     </interface>
 </hal>
 <hal format="hidl" optional="true">
-    <name>vendor.mediatek.hardware.engineermode</name>
-    <version>1.0-3</version>
-    <interface>
-        <name>IEmd</name>
-        <instance>EmHidlServer</instance>
-    </interface>
-</hal>
-<hal format="hidl" optional="true">
     <name>vendor.mediatek.hardware.keymaster_attestation</name>
     <version>1.0-1</version>
     <interface>

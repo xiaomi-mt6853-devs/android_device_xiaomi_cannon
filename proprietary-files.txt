@@ -992,6 +992,7 @@ vendor/lib/libTEECommon.so|626e2b259cde0b2040d89af7593bb0d66c9dbe33
 vendor/lib64/libTEECommon.so|e05e083e68f6ff206066ff97a687188e6f7d52c3
 
 # Media
+system/lib/libstagefright_bufferqueue_helper.so:vendor/lib/libstagefright_bufferqueue_helper-v31.so;FIX_SONAME
 system/lib64/libstagefright_bufferqueue_helper.so:vendor/lib64/libstagefright_bufferqueue_helper-v31.so;FIX_SONAME
 vendor/bin/hw/android.hardware.media.c2@1.2-mediatek
 vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b
@@ -1456,34 +1457,6 @@ vendor/lib/vendor.mediatek.hardware.mmagent@1.0.so
 vendor/lib64/libmmagent.so
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so
-
-# Engineer Mode
-system/app/LocationEM2/LocationEM2.apk
-system/lib/libaudio_param_parser-sys.so
-system/lib/libaudioutilmtk.so
-system/lib/libem_aoltest_jni.so
-system/lib/libem_support_jni.so
-system/lib/libem_usb_jni.so
-system/lib/libem_wifi_jni.so
-system/lib/libstagefright_bufferqueue_helper.so:vendor/lib/libstagefright_bufferqueue_helper-v31.so;FIX_SONAME
-system/lib64/libaudio_param_parser-sys.so
-system/lib64/libaudioutilmtk.so
-system/lib64/libem_aoltest_jni.so
-system/lib64/libem_audio_jni.so
-system/lib64/libem_support_jni.so
-system/lib64/libem_usb_jni.so
-system/lib64/libem_wifi_jni.so
-system/priv-app/EngineerMode/EngineerMode.apk
-system/priv-app/YGPS/YGPS.apk
-system_ext/lib/libaudiotoolkit.so
-system_ext/lib64/libaudiotoolkit.so
-vendor/bin/em_hidl
-vendor/etc/init/em_hidl_user.rc
-vendor/lib64/libaudiotoolkit_vendor.so
-vendor/lib64/vendor.mediatek.hardware.engineermode@1.0.so
-vendor/lib64/vendor.mediatek.hardware.engineermode@1.1.so
-vendor/lib64/vendor.mediatek.hardware.engineermode@1.2.so
-vendor/lib64/vendor.mediatek.hardware.engineermode@1.3.so
 
 # Mediatek
 system/framework/mediatek-common.jar
