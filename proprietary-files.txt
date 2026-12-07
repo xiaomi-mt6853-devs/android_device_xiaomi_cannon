@@ -1109,7 +1109,6 @@ vendor/bin/hw/vendor.nxp.hardware.nfc@1.2-service
 vendor/lib/jcos_client.so
 vendor/lib/libsn100u_fw.so
 vendor/lib/ls_client.so:vendor/lib/ls_client_stock.so;FIX_SONAME
-vendor/lib/nfc_nci.nqx.default.hw.so
 vendor/lib/se_extn_client.so
 vendor/lib64/jcos_client.so
 vendor/lib64/ls_client.so:vendor/lib64/ls_client_stock.so;FIX_SONAME
@@ -1173,7 +1172,6 @@ vendor/lib/librcs_interface.so
 vendor/lib/librcs_volte_core.so
 vendor/lib/libsimlock.so
 vendor/lib/libsimmelock.so
-vendor/lib/libsysenv.so
 vendor/lib/libvt_custom.so
 vendor/lib64/libacdk.so
 vendor/lib64/libcapctrl.so
