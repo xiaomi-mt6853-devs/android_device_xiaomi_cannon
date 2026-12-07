@@ -1459,11 +1459,6 @@ vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so
 
 # Mediatek
-system/framework/mediatek-common.jar
-system/framework/mediatek-framework.jar
-system/framework/mediatek-services.jar
-system/framework/mediatek-telecom-common.jar
-system/framework/mediatek-telephony-common.jar
 vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service
 vendor/bin/dconfig
 vendor/bin/dexecutor
