@@ -36,6 +36,8 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'system_ext/priv-app/ImsService/ImsService.apk': blob_fixup()
+        .apktool_patch('blob-patches'),
     (
         'vendor/bin/hw/android.hardware.thermal@2.0-service.mtk',
         'vendor/bin/hw/camerahalserver',
