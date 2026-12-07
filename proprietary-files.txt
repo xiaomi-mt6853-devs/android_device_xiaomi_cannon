@@ -1113,7 +1113,6 @@ vendor/lib64/secure_element-impl.so
 
 # NFC
 vendor/bin/hw/vendor.nxp.hardware.nfc@1.2-service
--vendor/framework/com.nxp.sems.jar
 vendor/lib/jcos_client.so
 vendor/lib/libsn100u_fw.so
 vendor/lib/ls_client.so
@@ -1488,7 +1487,6 @@ vendor/lib64/vendor.mediatek.hardware.clientapi@1.0.so
 vendor/lib64/vendor.mediatek.hardware.dmc@1.0.so
 vendor/lib64/vendor.mediatek.hardware.dmc@1.1.so
 vendor/lib64/vendor.mediatek.hardware.dmc@1.2.so
-vendor/lib64/vendor.mediatek.hardware.log@1.0.so
 vendor/lib64/vendor.mediatek.hardware.mdmonitor@1.0.so
 vendor/lib64/vendor.mediatek.hardware.mms@1.0.so
 vendor/lib64/vendor.mediatek.hardware.mms@1.1.so
