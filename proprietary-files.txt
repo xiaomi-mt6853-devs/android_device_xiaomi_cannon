@@ -4,6 +4,8 @@
 vendor/lib64/APUWareApusysServer.so
 vendor/lib64/APUWareUtilsServer.so
 vendor/lib64/APUWareXrpServer_v2.so
+vendor/lib/libapu_mdw.so
+vendor/lib/libapusys.so
 vendor/lib64/libapu_mdw.so
 vendor/lib64/libapu_mdw_batch.so
 vendor/lib64/libapusys.so
@@ -56,6 +58,8 @@ vendor/lib/vendor.mediatek.hardware.audio@6.1.so
 vendor/lib/vendor.mediatek.hardware.audio@7.1.so
 vendor/lib64/libmiStereoFactoryRemapLib.so
 vendor/lib64/libmisound.so
+vendor/lib64/libspeechparser_vendor.so
+vendor/lib64/vendor.mediatek.hardware.audio@6.1.so
 
 # Audio configs
 vendor/etc/apdb/APDB_MT6853_S01__W2145
@@ -388,6 +392,9 @@ vendor/lib64/libCamera_s5kgm1stofilmmipiraw_Zoom_Capture.so
 vendor/lib64/libCamera_s5kgm1stofilmmipiraw_Zoom_Capture1.so
 vendor/lib64/libCamera_s5kgm1stofilmmipiraw_Zoom_Preview.so
 vendor/lib64/libCamera_s5kgm1stofilmmipiraw_Zoom_Preview1.so
+vendor/lib/libjpeg-alpha-oal_vendor.so
+vendor/lib/libjpeg-alpha_vendor.so
+vendor/lib/libJpgEncPipe.so
 vendor/lib64/libJpgEncPipe.so
 vendor/lib64/libSQLiteModule_VER_ALL.so
 vendor/lib64/libSonyIMX230PdafLibrary.so
