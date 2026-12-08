@@ -1357,9 +1357,6 @@ vendor/etc/init/fuelgauged_init.rc
 vendor/etc/init/fuelgauged_nvram_init.rc
 vendor/lib/libfgauge_gm30.so
 
-# GPS (System)
-system/priv-app/LPPeService/LPPeService.apk|e968a4055b133f89335380a010ea7a9a4900f0bf
-
 # GPS
 vendor/bin/hw/android.hardware.gnss-service.mediatek
 vendor/bin/lbs_hidl_service

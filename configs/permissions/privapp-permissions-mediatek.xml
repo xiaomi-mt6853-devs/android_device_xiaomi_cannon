@@ -15,15 +15,4 @@
     <privapp-permissions package="com.android.cellbroadcastreceiver.module">
         <permission name="android.permission.READ_PHONE_STATE"/>
     </privapp-permissions>
-    <privapp-permissions package="com.mediatek.location.lppe.main">
-        <permission name="android.permission.CHANGE_WIFI_STATE"/>
-        <permission name="android.permission.ACCESS_FINE_LOCATION" />
-        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
-        <permission name="android.permission.MODIFY_PHONE_STATE"/>
-        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
-        <permission name="android.permission.BLUETOOTH_SCAN"/>
-        <permission name="android.permission.BLUETOOTH_CONNECT"/>
-        <permission name="android.permission.INTERNET"/>
-    </privapp-permissions>
-
 </permissions>
