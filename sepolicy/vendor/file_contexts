@@ -3,7 +3,6 @@
 /data/vendor/camera(/.*)?                          u:object_r:camera_vendor_data_file:s0
 
 # Fingerprint
-/mnt/vendor/persist/goodix(/.*)?                   u:object_r:vendor_fingerprint_data_file:s0
 /data/vendor/fpc(/.*)?                             u:object_r:vendor_fingerprint_data_file:s0
 /data/vendor/goodix(/.*)?                          u:object_r:vendor_fingerprint_data_file:s0
 /data/gf_data(/.*)?                                u:object_r:fingerprint_data_file:s0
