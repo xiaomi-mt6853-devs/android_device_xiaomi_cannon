@@ -225,6 +225,9 @@ PRODUCT_PACKAGES += \
     libavservices_minijail \
     libavservices_minijail_vendor
 
+PRODUCT_PACKAGES += \
+    libcodec2_hidl_shim
+
 # Vibrator
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.mediatek

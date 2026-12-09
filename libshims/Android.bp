@@ -1,0 +1,16 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libcodec2_hidl_shim",
+    vendor: true,
+    srcs: ["codec2_hidl_shim.cpp"],
+    shared_libs: [
+        "android.hardware.media.c2@1.0",
+        "libhidlbase",
+        "liblog",
+    ],
+}
