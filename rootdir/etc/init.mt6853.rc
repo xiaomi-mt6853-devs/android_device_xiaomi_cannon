@@ -297,9 +297,6 @@ on post-fs-data
 
     chmod 0666 /dev/pmem_multimedia
 
-    #palm_sensor
-    chown system system /sys/class/touch/touch_dev/palm_sensor
-
     #tp_selftest
     chown system system /proc/tp_selftest
 
