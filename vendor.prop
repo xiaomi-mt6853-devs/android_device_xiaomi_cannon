@@ -248,6 +248,7 @@ ro.vendor.radio.features_common=2
 
 # Fingerprint
 persist.vendor.fingerprint.type=side
+persist.vendor.fingerprint.sensor_location=1080|875|200
 
 # FM
 persist.vendor.connsys.fm_chipid=mt6631_6635
