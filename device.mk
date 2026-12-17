@@ -366,7 +366,7 @@ PRODUCT_PACKAGES += \
 
 # Light
 PRODUCT_PACKAGES += \
-    android.hardware.light-service.cannon
+    android.hardware.light-service.lineage
 
 # GNSS
 PRODUCT_COPY_FILES += \
