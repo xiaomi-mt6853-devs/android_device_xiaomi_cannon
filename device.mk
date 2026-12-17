@@ -197,12 +197,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_nfc/com.nxp.mifare.xml
 
 PRODUCT_PACKAGES += \
-    android.hardware.nfc@1.2-service \
     android.hardware.nfc@1.2.vendor \
     com.android.nfc_extras \
-    Tag \
-    vendor.nxp.nxpese@1.0 \
-    vendor.nxp.nxpnfc@1.0
+    Tag
 
 # Media
 PRODUCT_COPY_FILES += \

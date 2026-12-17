@@ -20,13 +20,6 @@ on post-fs-data
     mkdir /data/vendor/fpc 0770 system system
     mkdir /data/vendor/goodix 0770 system system
 
-service vendor.nfc_hal_service /vendor/bin/hw/android.hardware.nfc@1.2-service
-    override
-    class hal
-    user nfc
-    group nfc
-    disabled
-
 service nqnfc_1_2_hal_service /vendor/bin/hw/vendor.nxp.hardware.nfc@1.2-service
     class hal
     user nfc
@@ -48,5 +41,4 @@ service mtk_secure_element_hal_service /vendor/bin/hw/android.hardware.secure_el
 on boot && property:ro.boot.product.hardware.sku=nfc
     enable vendor.secure_element
     enable mtk_secure_element_hal_service
-    enable vendor.nfc_hal_service
     enable nqnfc_1_2_hal_service
