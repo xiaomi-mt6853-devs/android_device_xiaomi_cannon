@@ -67,6 +67,8 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/nfc_nci.nqx.default.hw.so',
     ): blob_fixup()
         .add_needed('libbase_shim.so'),
+    'vendor/bin/mi_thermald': blob_fixup()
+        .sig_replace('60 00 00 35 28 00 80 52 88 43 26 39', '1F 20 03 D5'),
     'vendor/bin/mnld': blob_fixup()
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so')
         .replace_needed('libmnl.so', 'libmnl_mtk.so'),
