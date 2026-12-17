@@ -99,6 +99,7 @@ PRODUCT_PACKAGES += \
     android.hardware.soundtrigger@2.3.vendor \
     android.hardware.soundtrigger@2.0-core:32 \
     android.hardware.soundtrigger@2.3-impl:32 \
+    audio.r_submix.default:32 \
     audio.usb.default:32 \
     audio_policy.stub:32
 
