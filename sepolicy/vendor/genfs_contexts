@@ -16,9 +16,6 @@ genfscon sysfs /devices/platform/disp_leds/leds/lcd-backlight/max_brightness    
 # Vibrator
 genfscon sysfs /devices/platform/haptic_pwm/leds/vibrator                             u:object_r:sysfs_vibrator:s0
 
-# Performance
-genfscon sysfs /kernel/gpu/gpu_(min|max)_clock                                                                                  u:object_r:sysfs_mtk_gpufreq:s0
-
 # Touchpanel
 genfscon sysfs /touchpanel                            										u:object_r:sysfs_touchpanel:s0
 

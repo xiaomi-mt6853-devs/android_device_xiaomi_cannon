@@ -10,11 +10,5 @@ type vendor_fingerprint_device, fs_type, sysfs_type;
 # Panel
 type vendor_sysfs_panel, fs_type, sysfs_type;
 
-# Performance
-type sysfs_mtk_gpufreq, fs_type, sysfs_type;
-
 # Touchpanel
 type sysfs_touchpanel, sysfs_type, fs_type;
-
-# PPS
-type pps_socket, file_type;

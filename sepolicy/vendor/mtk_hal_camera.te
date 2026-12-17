@@ -1,6 +1,5 @@
 # Allow mtk_camera_hal to set and get vendor_camera_prop
 set_prop(mtk_hal_camera, vendor_camera_prop)
-get_prop(mtk_hal_camera, vendor_camera_prop)
 
 binder_call(mtk_hal_camera, mtk_hal_neuralnetworks)
 
@@ -11,6 +10,3 @@ allow mtk_hal_camera camera_persist_file:file create_file_perms;
 # Allow mtk_hal_camera to access camera data files
 allow mtk_hal_camera camera_vendor_data_file:dir create_dir_perms;
 allow mtk_hal_camera camera_vendor_data_file:file create_file_perms;
-
-get_prop(mtk_hal_camera, vendor_mtk_pq_prop)
-get_prop(mtk_hal_camera, vendor_mtk_pq_ro_prop)

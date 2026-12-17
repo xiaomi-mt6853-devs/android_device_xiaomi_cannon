@@ -12,5 +12,3 @@ set_prop(vendor_init, vendor_fingerprint_prop)
 
 # Allow vendor_init to create NFC dirs
 allow vendor_init nfc_data_vendor_file:dir { r_dir_perms create_dir_perms };
-
-rw_dir_file(vendor_init, sysfs_leds)
