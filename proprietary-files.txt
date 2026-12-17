@@ -1100,7 +1100,7 @@ vendor/lib64/secure_element-impl.so
 # NFC
 vendor/bin/hw/vendor.nxp.hardware.nfc@1.2-service
 vendor/lib/jcos_client.so
-vendor/lib/libsn100u_fw.so
+vendor/lib/libsn100u_fw.so:vendor/lib64/libsn100u_fw.so;SYMLINK=vendor/lib/libsn100u_fw.so
 vendor/lib/ls_client.so:vendor/lib/ls_client_stock.so;FIX_SONAME
 vendor/lib/se_extn_client.so
 vendor/lib64/jcos_client.so
