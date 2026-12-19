@@ -106,9 +106,6 @@ PRODUCT_PACKAGES += \
     libtinycompress \
     libtinyxml
 
-PRODUCT_PACKAGES += \
-    MtkInCallService
-
 # Bluetooth
 PRODUCT_PACKAGES += \
     audio.bluetooth.default
