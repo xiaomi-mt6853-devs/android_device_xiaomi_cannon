@@ -1,7 +1,19 @@
 #!/usr/bin/env python
 
 import argparse
+import struct
 from os import stat
+
+
+def trim_to_total_size(dtbo_file):
+    """Strip mkdtboimg's page padding so the certs follow the dt_table."""
+    with open(dtbo_file, 'rb') as f:
+        magic, total_size = struct.unpack('>II', f.read(8))
+    if magic != 0xd7b7ab1e:
+        raise ValueError('not a dt_table image (magic %#x)' % magic)
+    if total_size < stat(dtbo_file).st_size:
+        with open(dtbo_file, 'r+b') as f:
+            f.truncate(total_size)
 
 
 def padding_file(input_file, align_num):
@@ -34,6 +46,7 @@ def main():
     parser.add_argument('--dtbo', type=str, help='Path to the DTBO img')
     args = parser.parse_args()
 
+    trim_to_total_size(args.dtbo)
     append_file(args.dtbo, args.cert1, args.alignment)
     append_file(args.dtbo, args.cert2, args.alignment)
 
