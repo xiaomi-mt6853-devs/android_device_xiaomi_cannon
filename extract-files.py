@@ -56,7 +56,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('ls_client.so', 'ls_client_stock.so'),
     'vendor/lib/hw/audio.primary.mt6853.so': blob_fixup()
         .replace_needed('libalsautils.so', 'libalsautils-v31.so')
-        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')
+        .patch_file('blob-patches/audio.primary.mt6853.py'),
     'vendor/lib/librt_extamp_intf.so': blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     (
