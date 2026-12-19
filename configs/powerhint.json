@@ -164,7 +164,7 @@
       "Name": "TAUclampMin",
       "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
       "Values": [
-        "0",
+        "10",
         "25",
         "75",
         "100"
