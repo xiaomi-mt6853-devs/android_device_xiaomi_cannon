@@ -221,7 +221,7 @@ PRODUCT_PACKAGES += \
 
 # Vibrator
 PRODUCT_PACKAGES += \
-    android.hardware.vibrator-service.mediatek
+    android.hardware.vibrator-service.cannon
 
 # Neural Networks
 PRODUCT_PACKAGES += \
