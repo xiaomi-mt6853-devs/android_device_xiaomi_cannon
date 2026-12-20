@@ -38,6 +38,11 @@ static void set(const std::string& path, const T& value) {
 static constexpr int32_t COMPOSE_DELAY_MAX_MS = 1000;
 static constexpr int32_t COMPOSE_SIZE_MAX = 256;
 
+// The driver picks one of its short waveforms from the requested duration.
+static constexpr int32_t TAP_LIGHT_MS = 10;
+static constexpr int32_t TAP_MEDIUM_MS = 30;
+static constexpr int32_t TAP_STRONG_MS = 50;
+
 void Vibrator::dispatchVibrate(int32_t timeoutMs,
                                const std::shared_ptr<IVibratorCallback>& callback) {
     {
@@ -118,18 +123,39 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength strength,
                                      const std::shared_ptr<IVibratorCallback>& callback,
                                      int32_t* _aidl_return) {
     LOG(VERBOSE) << "Vibrator perform";
+    int32_t timeMs;
 
-    if (effect != Effect::CLICK && effect != Effect::TICK) {
-        return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-    }
-    if (strength != EffectStrength::LIGHT && strength != EffectStrength::MEDIUM &&
-        strength != EffectStrength::STRONG) {
-        return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+    switch (effect) {
+        case Effect::TEXTURE_TICK:
+            timeMs = TAP_LIGHT_MS;
+            break;
+        case Effect::TICK:
+        case Effect::POP:
+            timeMs = TAP_MEDIUM_MS;
+            break;
+        case Effect::CLICK:
+        case Effect::HEAVY_CLICK:
+        case Effect::THUD:
+            timeMs = TAP_STRONG_MS;
+            break;
+        default:
+            return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
     }
 
-    constexpr size_t kEffectMillis = 100;
-    dispatchVibrate(kEffectMillis, callback);
-    *_aidl_return = kEffectMillis;
+    switch (strength) {
+        case EffectStrength::LIGHT:
+            // Play one tap lighter.
+            timeMs = timeMs == TAP_STRONG_MS ? TAP_MEDIUM_MS : TAP_LIGHT_MS;
+            break;
+        case EffectStrength::MEDIUM:
+        case EffectStrength::STRONG:
+            break;
+        default:
+            return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
+
+    on(timeMs, callback);
+    *_aidl_return = timeMs;
     return ndk::ScopedAStatus::ok();
 }
 
@@ -139,7 +165,10 @@ ndk::ScopedAStatus Vibrator::performVendorEffect(
 }
 
 ndk::ScopedAStatus Vibrator::getSupportedEffects(std::vector<Effect>* _aidl_return) {
-    *_aidl_return = {Effect::CLICK, Effect::TICK};
+    *_aidl_return = {
+            Effect::CLICK, Effect::TICK, Effect::TEXTURE_TICK, Effect::HEAVY_CLICK,
+            Effect::THUD,  Effect::POP,
+    };
     return ndk::ScopedAStatus::ok();
 }
 
