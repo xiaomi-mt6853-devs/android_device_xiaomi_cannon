@@ -19,6 +19,8 @@
 #include <aidl/android/hardware/vibrator/BnVibrator.h>
 #include <android-base/thread_annotations.h>
 
+#include <chrono>
+
 namespace aidl {
 namespace android {
 namespace hardware {
@@ -77,6 +79,7 @@ class Vibrator : public BnVibrator {
     bool mIsVibrating GUARDED_BY(mMutex) = false;
     uint64_t mVibrationId GUARDED_BY(mMutex) = 0;
     std::shared_ptr<IVibratorCallback> mVibrationCallback GUARDED_BY(mMutex) = nullptr;
+    std::chrono::steady_clock::time_point mLastTapEnd GUARDED_BY(mMutex);
 
     bool dispatchVibrate(int32_t timeoutMs, const std::shared_ptr<IVibratorCallback>& callback);
     int32_t playTaps(const std::vector<Tap>& taps,

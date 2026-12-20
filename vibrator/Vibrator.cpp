@@ -50,6 +50,9 @@ static constexpr int32_t TAP_SETTLE_MS = 10;
 // Gap between the two taps of DOUBLE_CLICK, as in config_doubleClickVibePattern.
 static constexpr int32_t DOUBLE_CLICK_GAP_MS = 100;
 
+// Minimum gap after the previous tap before a light-only composition plays.
+static constexpr int32_t LIGHT_TAP_MIN_GAP_MS = 100;
+
 static int32_t lighterTap(int32_t tapMs) {
     return tapMs == TAP_STRONG_MS ? TAP_MEDIUM_MS : TAP_LIGHT_MS;
 }
@@ -164,10 +167,14 @@ int32_t Vibrator::playTaps(const std::vector<Tap>& taps,
                 }
             }
             if (tap.durationMs > 0) {
+                auto length = std::chrono::milliseconds(tapLengthMs(tap.durationMs));
+                {
+                    std::lock_guard lock(sharedThis->mMutex);
+                    sharedThis->mLastTapEnd = std::chrono::steady_clock::now() + length;
+                }
                 set(duration_node, tap.durationMs);
                 set(activate_node, 1);
-                std::this_thread::sleep_for(
-                        std::chrono::milliseconds(tapLengthMs(tap.durationMs)));
+                std::this_thread::sleep_for(length);
             }
         }
     }).detach();
@@ -334,6 +341,22 @@ ndk::ScopedAStatus Vibrator::compose(const std::vector<CompositeEffect>& composi
             continue;
         }
         taps.push_back({e.delayMs, tapMs});
+    }
+
+    // Drag textures arrive faster than the light tap can be told apart, so drop light-only
+    // compositions that follow another tap too closely.
+    bool lightOnly = std::all_of(taps.begin(), taps.end(), [](const Tap& tap) {
+                         return tap.durationMs == 0 || tap.durationMs == TAP_LIGHT_MS;
+                     }) &&
+                     std::any_of(taps.begin(), taps.end(), [](const Tap& tap) {
+                         return tap.durationMs == TAP_LIGHT_MS;
+                     });
+    if (lightOnly) {
+        std::lock_guard lock(mMutex);
+        if (std::chrono::steady_clock::now() - mLastTapEnd <
+            std::chrono::milliseconds(LIGHT_TAP_MIN_GAP_MS)) {
+            taps.clear();
+        }
     }
 
     playTaps(taps, callback);
