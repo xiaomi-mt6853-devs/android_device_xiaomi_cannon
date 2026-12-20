@@ -4,34 +4,23 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
-vibrator_cannon_impl_libs = [
-    "libbase",
-    "libbinder_ndk",
-    "android.hardware.vibrator-V4-ndk",
-    "android.hardware.common-V2-ndk",
-    "android.hardware.common.fmq-V1-ndk",
-    "android.media.audio.common.types-V5-ndk",
-]
-
-cc_library_static {
-    name: "libvibratorcannonimpl",
-    vendor: true,
-    shared_libs: vibrator_cannon_impl_libs,
-    export_include_dirs: ["include"],
-    srcs: [
-        "Vibrator.cpp",
-    ],
-}
-
 cc_binary {
     name: "android.hardware.vibrator-service.cannon",
     relative_install_path: "hw",
     init_rc: ["vibrator-cannon.rc"],
     vintf_fragments: ["vibrator-cannon.xml"],
     vendor: true,
-    shared_libs: vibrator_cannon_impl_libs,
-    static_libs: [
-        "libvibratorcannonimpl",
+    local_include_dirs: ["include"],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "android.hardware.vibrator-V4-ndk",
+        "android.hardware.common-V2-ndk",
+        "android.hardware.common.fmq-V1-ndk",
+        "android.media.audio.common.types-V5-ndk",
     ],
-    srcs: ["main.cpp"],
+    srcs: [
+        "Vibrator.cpp",
+        "main.cpp",
+    ],
 }
