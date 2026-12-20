@@ -9,6 +9,9 @@
 
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.xiaomi                        u:object_r:hal_fingerprint_default_exec:s0
 
+# Vibrator
+/vendor/bin/hw/android\.hardware\.vibrator-service\.cannon                                       u:object_r:hal_vibrator_default_exec:s0
+
 # NFC
 /vendor/bin/hw/vendor\.nxp\.hardware\.nfc@1\.2-service         u:object_r:hal_nfc_default_exec:s0
 
