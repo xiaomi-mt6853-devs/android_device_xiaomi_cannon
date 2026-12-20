@@ -18,12 +18,22 @@
 
 #include <android-base/logging.h>
 #include <chrono>
+#include <fstream>
 #include <thread>
 
 namespace aidl {
 namespace android {
 namespace hardware {
 namespace vibrator {
+
+static constexpr char activate_node[] = "/sys/devices/platform/haptic_pwm/activate";
+static constexpr char duration_node[] = "/sys/devices/platform/haptic_pwm/duration";
+
+template <typename T>
+static void set(const std::string& path, const T& value) {
+    std::ofstream file(path);
+    file << value;
+}
 
 static constexpr int32_t COMPOSE_DELAY_MAX_MS = 1000;
 static constexpr int32_t COMPOSE_SIZE_MAX = 256;
@@ -75,6 +85,7 @@ ndk::ScopedAStatus Vibrator::getCapabilities(int32_t* _aidl_return) {
 
 ndk::ScopedAStatus Vibrator::off() {
     LOG(VERBOSE) << "Vibrator off";
+    set(activate_node, 0);
     std::shared_ptr<IVibratorCallback> callback;
     {
         std::lock_guard lock(mMutex);
@@ -97,6 +108,8 @@ ndk::ScopedAStatus Vibrator::off() {
 ndk::ScopedAStatus Vibrator::on(int32_t timeoutMs,
                                 const std::shared_ptr<IVibratorCallback>& callback) {
     LOG(VERBOSE) << "Vibrator on for timeoutMs: " << timeoutMs;
+    set(duration_node, timeoutMs);
+    set(activate_node, 1);
     dispatchVibrate(timeoutMs, callback);
     return ndk::ScopedAStatus::ok();
 }

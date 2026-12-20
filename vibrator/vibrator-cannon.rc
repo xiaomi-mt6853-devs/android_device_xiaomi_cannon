@@ -1,4 +1,8 @@
+on boot
+    chown system system /sys/devices/platform/haptic_pwm/activate
+    chown system system /sys/devices/platform/haptic_pwm/duration
+
 service vendor.vibrator-cannon /vendor/bin/hw/android.hardware.vibrator-service.cannon
     class hal
-    user nobody
-    group nobody
+    user system
+    group system

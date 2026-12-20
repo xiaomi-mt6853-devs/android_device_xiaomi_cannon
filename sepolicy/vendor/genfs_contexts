@@ -14,7 +14,8 @@ genfscon sysfs /devices/platform/disp_leds/leds/lcd-backlight/brightness        
 genfscon sysfs /devices/platform/disp_leds/leds/lcd-backlight/max_brightness          u:object_r:sysfs_leds:s0
 
 # Vibrator
-genfscon sysfs /devices/platform/haptic_pwm/leds/vibrator                             u:object_r:sysfs_vibrator:s0
+genfscon sysfs /devices/platform/haptic_pwm/activate                                    u:object_r:sysfs_vibrator:s0
+genfscon sysfs /devices/platform/haptic_pwm/duration                                    u:object_r:sysfs_vibrator:s0
 
 # Touchpanel
 genfscon sysfs /touchpanel                            										u:object_r:sysfs_touchpanel:s0
