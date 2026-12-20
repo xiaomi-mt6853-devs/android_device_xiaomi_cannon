@@ -77,6 +77,7 @@ static int32_t primitiveTap(CompositePrimitive primitive) {
         case CompositePrimitive::LOW_TICK:
             return TAP_LIGHT_MS;
         case CompositePrimitive::CLICK:
+            return TAP_MEDIUM_MS;
         case CompositePrimitive::THUD:
             return TAP_STRONG_MS;
         default:
@@ -221,12 +222,12 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength strength,
         case Effect::TEXTURE_TICK:
             timeMs = TAP_LIGHT_MS;
             break;
+        case Effect::CLICK:
+        case Effect::DOUBLE_CLICK:
         case Effect::TICK:
         case Effect::POP:
             timeMs = TAP_MEDIUM_MS;
             break;
-        case Effect::CLICK:
-        case Effect::DOUBLE_CLICK:
         case Effect::HEAVY_CLICK:
         case Effect::THUD:
             timeMs = TAP_STRONG_MS;
@@ -324,7 +325,7 @@ ndk::ScopedAStatus Vibrator::compose(const std::vector<CompositeEffect>& composi
         }
         if (e.scale == 0.0f) {
             tapMs = 0;
-        } else if (tapMs > 0 && e.scale < 0.5f) {
+        } else if (tapMs > 0 && e.scale < 0.75f) {
             tapMs = lighterTap(tapMs);
         }
         if (tapMs > 0 && e.delayMs == 0 && !taps.empty() && taps.back().durationMs > 0) {
