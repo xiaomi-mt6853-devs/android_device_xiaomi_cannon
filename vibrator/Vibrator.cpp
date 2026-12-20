@@ -17,6 +17,7 @@
 #include "vibrator-impl/Vibrator.h"
 
 #include <android-base/logging.h>
+#include <algorithm>
 #include <chrono>
 #include <fstream>
 #include <thread>
@@ -43,20 +44,32 @@ static constexpr int32_t TAP_LIGHT_MS = 10;
 static constexpr int32_t TAP_MEDIUM_MS = 30;
 static constexpr int32_t TAP_STRONG_MS = 50;
 
-void Vibrator::dispatchVibrate(int32_t timeoutMs,
+// The driver ignores activate until the previous tap has fully stopped.
+static constexpr int32_t TAP_SETTLE_MS = 10;
+
+// Gap between the two taps of DOUBLE_CLICK, as in config_doubleClickVibePattern.
+static constexpr int32_t DOUBLE_CLICK_GAP_MS = 100;
+
+static int32_t lighterTap(int32_t tapMs) {
+    return tapMs == TAP_STRONG_MS ? TAP_MEDIUM_MS : TAP_LIGHT_MS;
+}
+
+bool Vibrator::dispatchVibrate(int32_t timeoutMs,
                                const std::shared_ptr<IVibratorCallback>& callback) {
+    uint64_t id;
     {
         std::lock_guard lock(mMutex);
         if (mIsVibrating) {
             // Already vibrating, ignore new request.
-            return;
+            return false;
         }
         mVibrationCallback = std::shared_ptr<IVibratorCallback>(callback);
         mIsVibrating = true;
+        id = ++mVibrationId;
     }
     // Note that thread lambdas aren't using implicit capture [=], to avoid capturing "this",
     // which may be asynchronously destructed.
-    std::thread([timeoutMs, callback, sharedThis = this->ref<Vibrator>()] {
+    std::thread([timeoutMs, callback, id, sharedThis = this->ref<Vibrator>()] {
         LOG(VERBOSE) << "Starting delayed callback on another thread";
         std::this_thread::sleep_for(std::chrono::milliseconds(timeoutMs));
 
@@ -64,6 +77,10 @@ void Vibrator::dispatchVibrate(int32_t timeoutMs,
             std::shared_ptr<IVibratorCallback> vibrationCallback;
             {
                 std::lock_guard lock(sharedThis->mMutex);
+                if (sharedThis->mVibrationId != id) {
+                    // Cancelled and superseded by a newer vibration.
+                    return;
+                }
                 sharedThis->mIsVibrating = false;
                 if (sharedThis->mVibrationCallback == callback) {
                     vibrationCallback = std::move(sharedThis->mVibrationCallback);
@@ -79,6 +96,50 @@ void Vibrator::dispatchVibrate(int32_t timeoutMs,
             }
         }
     }).detach();
+    return true;
+}
+
+int32_t Vibrator::playTaps(const std::vector<Tap>& taps,
+                           const std::shared_ptr<IVibratorCallback>& callback) {
+    std::vector<Tap> sequence = taps;
+    int32_t totalMs = 0;
+    bool played = false;
+    for (auto& tap : sequence) {
+        if (tap.durationMs > 0) {
+            if (played) {
+                tap.delayMs = std::max(tap.delayMs, TAP_SETTLE_MS);
+            }
+            played = true;
+        }
+        totalMs += tap.delayMs + tap.durationMs;
+    }
+
+    if (!dispatchVibrate(totalMs, callback)) {
+        return totalMs;
+    }
+
+    uint64_t id;
+    {
+        std::lock_guard lock(mMutex);
+        id = mVibrationId;
+    }
+    std::thread([sequence, id, sharedThis = this->ref<Vibrator>()] {
+        for (const auto& tap : sequence) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(tap.delayMs));
+            {
+                std::lock_guard lock(sharedThis->mMutex);
+                if (!sharedThis->mIsVibrating || sharedThis->mVibrationId != id) {
+                    return;
+                }
+            }
+            if (tap.durationMs > 0) {
+                set(duration_node, tap.durationMs);
+                set(activate_node, 1);
+                std::this_thread::sleep_for(std::chrono::milliseconds(tap.durationMs));
+            }
+        }
+    }).detach();
+    return totalMs;
 }
 
 ndk::ScopedAStatus Vibrator::getCapabilities(int32_t* _aidl_return) {
@@ -134,6 +195,7 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength strength,
             timeMs = TAP_MEDIUM_MS;
             break;
         case Effect::CLICK:
+        case Effect::DOUBLE_CLICK:
         case Effect::HEAVY_CLICK:
         case Effect::THUD:
             timeMs = TAP_STRONG_MS;
@@ -144,14 +206,18 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength strength,
 
     switch (strength) {
         case EffectStrength::LIGHT:
-            // Play one tap lighter.
-            timeMs = timeMs == TAP_STRONG_MS ? TAP_MEDIUM_MS : TAP_LIGHT_MS;
+            timeMs = lighterTap(timeMs);
             break;
         case EffectStrength::MEDIUM:
         case EffectStrength::STRONG:
             break;
         default:
             return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
+
+    if (effect == Effect::DOUBLE_CLICK) {
+        *_aidl_return = playTaps({{0, timeMs}, {DOUBLE_CLICK_GAP_MS, timeMs}}, callback);
+        return ndk::ScopedAStatus::ok();
     }
 
     on(timeMs, callback);
@@ -166,8 +232,8 @@ ndk::ScopedAStatus Vibrator::performVendorEffect(
 
 ndk::ScopedAStatus Vibrator::getSupportedEffects(std::vector<Effect>* _aidl_return) {
     *_aidl_return = {
-            Effect::CLICK, Effect::TICK, Effect::TEXTURE_TICK, Effect::HEAVY_CLICK,
-            Effect::THUD,  Effect::POP,
+            Effect::CLICK, Effect::DOUBLE_CLICK, Effect::TICK, Effect::TEXTURE_TICK,
+            Effect::HEAVY_CLICK, Effect::THUD, Effect::POP,
     };
     return ndk::ScopedAStatus::ok();
 }
@@ -193,9 +259,7 @@ ndk::ScopedAStatus Vibrator::getCompositionSizeMax(int32_t* maxSize) {
 ndk::ScopedAStatus Vibrator::getSupportedPrimitives(std::vector<CompositePrimitive>* supported) {
     *supported = {
             CompositePrimitive::NOOP,       CompositePrimitive::CLICK,
-            CompositePrimitive::THUD,       CompositePrimitive::SPIN,
-            CompositePrimitive::QUICK_RISE, CompositePrimitive::SLOW_RISE,
-            CompositePrimitive::QUICK_FALL, CompositePrimitive::LIGHT_TICK,
+            CompositePrimitive::THUD,       CompositePrimitive::LIGHT_TICK,
             CompositePrimitive::LOW_TICK,
     };
     return ndk::ScopedAStatus::ok();
@@ -203,15 +267,20 @@ ndk::ScopedAStatus Vibrator::getSupportedPrimitives(std::vector<CompositePrimiti
 
 ndk::ScopedAStatus Vibrator::getPrimitiveDuration(CompositePrimitive primitive,
                                                   int32_t* durationMs) {
-    std::vector<CompositePrimitive> supported;
-    getSupportedPrimitives(&supported);
-    if (std::find(supported.begin(), supported.end(), primitive) == supported.end()) {
-        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
-    }
-    if (primitive != CompositePrimitive::NOOP) {
-        *durationMs = 100;
-    } else {
-        *durationMs = 0;
+    switch (primitive) {
+        case CompositePrimitive::NOOP:
+            *durationMs = 0;
+            break;
+        case CompositePrimitive::LIGHT_TICK:
+        case CompositePrimitive::LOW_TICK:
+            *durationMs = TAP_LIGHT_MS;
+            break;
+        case CompositePrimitive::CLICK:
+        case CompositePrimitive::THUD:
+            *durationMs = TAP_STRONG_MS;
+            break;
+        default:
+            return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
     }
     return ndk::ScopedAStatus::ok();
 }
@@ -222,29 +291,27 @@ ndk::ScopedAStatus Vibrator::compose(const std::vector<CompositeEffect>& composi
         return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
     }
 
-    std::vector<CompositePrimitive> supported;
-    getSupportedPrimitives(&supported);
-
+    std::vector<Tap> taps;
     for (auto& e : composite) {
-        if (e.delayMs > COMPOSE_DELAY_MAX_MS) {
+        if (e.delayMs < 0 || e.delayMs > COMPOSE_DELAY_MAX_MS) {
             return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
         }
         if (e.scale < 0.0f || e.scale > 1.0f) {
             return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
         }
-        if (std::find(supported.begin(), supported.end(), e.primitive) == supported.end()) {
+        int32_t tapMs;
+        if (!getPrimitiveDuration(e.primitive, &tapMs).isOk()) {
             return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
         }
+        if (e.scale == 0.0f) {
+            tapMs = 0;
+        } else if (tapMs > 0 && e.scale < 0.5f) {
+            tapMs = lighterTap(tapMs);
+        }
+        taps.push_back({e.delayMs, tapMs});
     }
 
-    int32_t totalDuration = 0;
-    for (auto& e : composite) {
-        int32_t durationMs;
-        getPrimitiveDuration(e.primitive, &durationMs);
-        totalDuration += e.delayMs + durationMs;
-    }
-
-    dispatchVibrate(totalDuration, callback);
+    playTaps(taps, callback);
     return ndk::ScopedAStatus::ok();
 }
 

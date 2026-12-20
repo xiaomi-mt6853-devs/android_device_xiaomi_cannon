@@ -68,11 +68,19 @@ class Vibrator : public BnVibrator {
                                      const std::shared_ptr<IVibratorCallback>& callback) override;
 
   private:
+    struct Tap {
+        int32_t delayMs;
+        int32_t durationMs;
+    };
+
     mutable std::mutex mMutex;
     bool mIsVibrating GUARDED_BY(mMutex) = false;
+    uint64_t mVibrationId GUARDED_BY(mMutex) = 0;
     std::shared_ptr<IVibratorCallback> mVibrationCallback GUARDED_BY(mMutex) = nullptr;
 
-    void dispatchVibrate(int32_t timeoutMs, const std::shared_ptr<IVibratorCallback>& callback);
+    bool dispatchVibrate(int32_t timeoutMs, const std::shared_ptr<IVibratorCallback>& callback);
+    int32_t playTaps(const std::vector<Tap>& taps,
+                     const std::shared_ptr<IVibratorCallback>& callback);
 };
 
 }  // namespace vibrator
