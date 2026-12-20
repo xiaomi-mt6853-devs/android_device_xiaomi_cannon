@@ -54,6 +54,36 @@ static int32_t lighterTap(int32_t tapMs) {
     return tapMs == TAP_STRONG_MS ? TAP_MEDIUM_MS : TAP_LIGHT_MS;
 }
 
+// Short waveforms play to their end regardless of the requested duration.
+static int32_t tapLengthMs(int32_t tapMs) {
+    switch (tapMs) {
+        case TAP_LIGHT_MS:
+            return 16;
+        case TAP_MEDIUM_MS:
+            return 26;
+        case TAP_STRONG_MS:
+            return 41;
+        default:
+            return 0;
+    }
+}
+
+// Returns the tap for a primitive, 0 for NOOP or -1 if unsupported.
+static int32_t primitiveTap(CompositePrimitive primitive) {
+    switch (primitive) {
+        case CompositePrimitive::NOOP:
+            return 0;
+        case CompositePrimitive::LIGHT_TICK:
+        case CompositePrimitive::LOW_TICK:
+            return TAP_LIGHT_MS;
+        case CompositePrimitive::CLICK:
+        case CompositePrimitive::THUD:
+            return TAP_STRONG_MS;
+        default:
+            return -1;
+    }
+}
+
 bool Vibrator::dispatchVibrate(int32_t timeoutMs,
                                const std::shared_ptr<IVibratorCallback>& callback) {
     uint64_t id;
@@ -111,7 +141,7 @@ int32_t Vibrator::playTaps(const std::vector<Tap>& taps,
             }
             played = true;
         }
-        totalMs += tap.delayMs + tap.durationMs;
+        totalMs += tap.delayMs + tapLengthMs(tap.durationMs);
     }
 
     if (!dispatchVibrate(totalMs, callback)) {
@@ -135,7 +165,8 @@ int32_t Vibrator::playTaps(const std::vector<Tap>& taps,
             if (tap.durationMs > 0) {
                 set(duration_node, tap.durationMs);
                 set(activate_node, 1);
-                std::this_thread::sleep_for(std::chrono::milliseconds(tap.durationMs));
+                std::this_thread::sleep_for(
+                        std::chrono::milliseconds(tapLengthMs(tap.durationMs)));
             }
         }
     }).detach();
@@ -217,11 +248,9 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength strength,
 
     if (effect == Effect::DOUBLE_CLICK) {
         *_aidl_return = playTaps({{0, timeMs}, {DOUBLE_CLICK_GAP_MS, timeMs}}, callback);
-        return ndk::ScopedAStatus::ok();
+    } else {
+        *_aidl_return = playTaps({{0, timeMs}}, callback);
     }
-
-    on(timeMs, callback);
-    *_aidl_return = timeMs;
     return ndk::ScopedAStatus::ok();
 }
 
@@ -267,21 +296,11 @@ ndk::ScopedAStatus Vibrator::getSupportedPrimitives(std::vector<CompositePrimiti
 
 ndk::ScopedAStatus Vibrator::getPrimitiveDuration(CompositePrimitive primitive,
                                                   int32_t* durationMs) {
-    switch (primitive) {
-        case CompositePrimitive::NOOP:
-            *durationMs = 0;
-            break;
-        case CompositePrimitive::LIGHT_TICK:
-        case CompositePrimitive::LOW_TICK:
-            *durationMs = TAP_LIGHT_MS;
-            break;
-        case CompositePrimitive::CLICK:
-        case CompositePrimitive::THUD:
-            *durationMs = TAP_STRONG_MS;
-            break;
-        default:
-            return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    int32_t tapMs = primitiveTap(primitive);
+    if (tapMs < 0) {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
     }
+    *durationMs = tapLengthMs(tapMs);
     return ndk::ScopedAStatus::ok();
 }
 
@@ -299,14 +318,19 @@ ndk::ScopedAStatus Vibrator::compose(const std::vector<CompositeEffect>& composi
         if (e.scale < 0.0f || e.scale > 1.0f) {
             return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
         }
-        int32_t tapMs;
-        if (!getPrimitiveDuration(e.primitive, &tapMs).isOk()) {
+        int32_t tapMs = primitiveTap(e.primitive);
+        if (tapMs < 0) {
             return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
         }
         if (e.scale == 0.0f) {
             tapMs = 0;
         } else if (tapMs > 0 && e.scale < 0.5f) {
             tapMs = lighterTap(tapMs);
+        }
+        if (tapMs > 0 && e.delayMs == 0 && !taps.empty() && taps.back().durationMs > 0) {
+            // Back-to-back primitives blend into one texture, keep the strongest tap.
+            taps.back().durationMs = std::max(taps.back().durationMs, tapMs);
+            continue;
         }
         taps.push_back({e.delayMs, tapMs});
     }
